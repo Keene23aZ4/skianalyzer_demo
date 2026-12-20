@@ -99,7 +99,7 @@ if uploaded_file:
         unsafe_allow_html=True
     )
     progress_text.markdown(
-        f"<p style='text-align:center; color:white; font-size:20px;'>{"done"}</p>",
+        f"<p style='text-align:center; color:white; font-size:20px;'>{'done'}</p>",
         unsafe_allow_html=True
     )
 
