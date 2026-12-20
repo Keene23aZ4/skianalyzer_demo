@@ -4,30 +4,6 @@ import base64
 from pathlib import Path
 from analyzer import process_video
 
-# 翻訳辞書
-translations = {
-    "English": {
-        "title": "Motion Analyzer",
-        "sidebar_title": "FOR ALL SKIERs",
-        "background": "Background",
-        "background_options": ["Show", "Hide"],
-        "select_all": "Select all joint angles",
-        "angle_prompt": "Joint angles to display",
-        "upload": "Upload your video (16×9 aspect ratio is preferabel) ",
-        "analyzing": "ANALYZING... {percent}/100%",
-        "done": "Successfully done",
-        "download": "Download here",
-        "Knee Ext/Flex": "Knee Ext/Flex",
-        "Knee Abd/Add": "Knee Abd/Add",
-        "Hip Ext/Flex": "Hip Ext/Flex",
-        "Hip Abd/Add": "Hip Abd/Add",
-        "Torso Tilt": "Torso Tilt",
-        "Inclination Angle": "Inclination Angle"
-    },
-}
-lang = st.session_state.get("language", "English")
-t = translations[lang]
-
 
 def set_background():
     img_path = Path(__file__).parent / "static" / "1704273575813.jpg"
@@ -63,14 +39,11 @@ set_background()
 st.set_page_config(page_title="top page", page_icon="")
 
 # タイトル
-st.title(t["title"])
+st.title("Motion Analyzer")
 
 # サイドバー
 with st.sidebar:
-    st.title(t["sidebar_title"])
-
-
-    background_option = st.radio(t["background"], t["background_options"])
+    background_option = st.radio("Background", ["Show", "Hide"])
 st.markdown(
     """
     <style>
@@ -87,7 +60,7 @@ st.markdown(
 )
 
 # file_uploader を通常通り配置
-uploaded_file = st.file_uploader(t["upload"], type=["mp4", "mov"])
+uploaded_file = st.file_uploader("upload", type=["mp4", "mov"])
 
 if uploaded_file:
     with tempfile.NamedTemporaryFile(delete=False, suffix=".mp4") as tmp:
@@ -116,7 +89,7 @@ if uploaded_file:
     output_path = process_video(
         input_path,
         progress_callback=update_progress,
-        show_background=(background_option == t["background_options"][0]),
+        show_background=(background_option == ["Show", "Hide"][0]),
     )
 
     progress_container.markdown(
@@ -126,14 +99,14 @@ if uploaded_file:
         unsafe_allow_html=True
     )
     progress_text.markdown(
-        f"<p style='text-align:center; color:white; font-size:20px;'>{t['done']}</p>",
+        f"<p style='text-align:center; color:white; font-size:20px;'>{"done"}</p>",
         unsafe_allow_html=True
     )
 
     with open(output_path, "rb") as f:
         video_bytes = f.read()
         st.download_button(
-            label=t["download"],
+            label="download",
             data=video_bytes,
             file_name="analyzed_ski_video.mp4",
             mime="video/mp4"
