@@ -81,7 +81,7 @@ if uploaded_file:
             unsafe_allow_html=True
         )
         progress_text.markdown(
-            f"<p style='text-align:center; color:#007BFF; font-size:18px;'>{t['analyzing'].format(percent=percent)}</p>",
+            f"<p style='text-align:center; color:#007BFF; font-size:18px;'>{'analyzing'.format(percent=percent)}</p>",
             unsafe_allow_html=True
         )
 
